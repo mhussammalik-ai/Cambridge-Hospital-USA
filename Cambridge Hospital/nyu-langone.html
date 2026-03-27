@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYU Langone Health | Cambridge Hospital USA Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #f59e0b;
+      --nyu-violet: #57068c; /* NYU's Signature Color */
+      --accent: #3b82f6;
+      --bg-body: #f1f5f9;
+      --white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --glass: rgba(255, 255, 255, 0.9);
+    }
+
+    /* --- Reset & Base Styles --- */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+
+    /* --- PREMIUM NAVBAR START --- */
+    .navbar {
+      position: sticky; top: 0; z-index: 2000;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 10px 0;
+    }
+    .nav-container {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; padding: 0 25px;
+    }
+    .logo a { font-size: 22px; font-weight: 800; text-decoration: none; display: flex; align-items: center; letter-spacing: -0.5px; }
+    .logo .cambridge { color: var(--secondary); }
+    .logo .hospital { color: var(--primary); margin-left: 4px; }
+
+    .nav-menu { display: flex; align-items: center; gap: 12px; }
+    .nav-item { position: relative; }
+    .nav-btn {
+      background: none; border: none; font-size: 13px; font-weight: 700;
+      color: var(--text-main); text-decoration: none; cursor: pointer;
+      padding: 8px 12px; text-transform: uppercase; border-radius: 6px; transition: 0.2s;
+    }
+    .nav-btn:hover { color: var(--primary); background: rgba(30, 58, 138, 0.05); }
+
+    .dropdown {
+      position: absolute; top: 110%; left: 0; background: white; min-width: 220px;
+      border-radius: 12px; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      border: 1px solid #f1f5f9; opacity: 0; visibility: hidden;
+      transform: translateY(10px); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden; z-index: 2001;
+    }
+    .dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown a { display: block; padding: 12px 20px; text-decoration: none; color: var(--text-main); font-size: 14px; font-weight: 500; transition: 0.2s; border-bottom: 1px solid #f1f5f9; }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { background: #f8fafc; color: var(--primary); padding-left: 25px; }
+
+    .call-btn a {
+      background: var(--primary); color: white; padding: 10px 18px; border-radius: 50px;
+      text-decoration: none; font-weight: 700; font-size: 14px; display: flex;
+      align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+    }
+    .call-btn a:hover { background: var(--secondary); transform: scale(1.05); }
+    .menu-toggle { display: none; font-size: 28px; background: none; border: none; cursor: pointer; color: var(--primary); }
+    /* --- PREMIUM NAVBAR END --- */
+
+    /* TOPBAR */
+    .topbar { background: var(--primary); color: white; padding: 10px 30px; display: flex; justify-content: space-between; font-size: 13px; }
+
+    /* HERO SECTION */
+    .nyu-hero {
+      background: linear-gradient(rgba(87, 6, 140, 0.85), rgba(30, 58, 138, 0.7)), 
+                  url('https://images.unsplash.com/photo-1586773860418-d3b97976c661?auto=format&fit=crop&q=80&w=1600');
+      background-size: cover; background-position: center; color: white; padding: 100px 20px; text-align: center;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+    }
+    .nyu-hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px; }
+
+    /* CONTENT */
+    .main-grid { max-width: 1200px; margin: 40px auto; padding: 0 25px; display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+    .info-card { background: white; padding: 45px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .info-card h2 { color: var(--nyu-violet); margin-bottom: 25px; font-weight: 800; font-size: 32px; border-left: 6px solid var(--nyu-violet); padding-left: 20px; }
+    
+    .feature-list { list-style: none; margin-top: 30px; }
+    .feature-list li { padding: 18px 0; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 15px; font-size: 16px; }
+    .feature-list li::before { content: "✓"; color: var(--nyu-violet); font-weight: 900; background: rgba(87, 6, 140, 0.1); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
+
+    /* SIDEBAR */
+    .sidebar { background: white; padding: 35px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); height: fit-content; position: sticky; top: 100px; }
+    .sidebar h4 { color: var(--primary); margin-bottom: 20px; font-weight: 800; font-size: 20px; }
+    .sidebar p { font-size: 14px; margin-bottom: 12px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+
+    .btn-violet { 
+      display: block; width: 100%; padding: 16px; background: var(--nyu-violet); color: white; 
+      text-align: center; text-decoration: none; border-radius: 12px; font-weight: 700; 
+      margin-top: 25px; transition: 0.3s; box-shadow: 0 8px 20px rgba(87, 6, 140, 0.2);
+    }
+    .btn-violet:hover { background: var(--primary); transform: translateY(-3px); }
+
+    footer { padding: 60px; text-align: center; background: #0f172a; color: white; margin-top: 60px; }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 1150px) {
+      .menu-toggle { display: block; }
+      .nav-menu { 
+        display: none; flex-direction: column; width: 100%; position: absolute; top: 100%; left: 0; 
+        background: white; padding: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); 
+      }
+      .nav-menu.active { display: flex; }
+      .nav-item, .nav-btn { width: 100%; text-align: left; }
+      .dropdown { position: static; box-shadow: none; border: none; background: #f8fafc; display: none; opacity: 1; visibility: visible; transform: none; }
+      .dropdown.show { display: block; }
+      .main-grid { grid-template-columns: 1fr; }
+      .nyu-hero h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>📍 Partner Network: North America</div>
+    <div id="estClock">NY TIME: Loading...</div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html"><span class="cambridge">Cambridge</span> <span class="hospital">Hospital</span></a>
+      </div>
+
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+      <nav class="nav-menu" id="navMenu">
+        <div class="nav-item">
+          <button class="nav-btn" onclick="toggleDropdown(event)">Doctors ▾</button>
+          <div class="dropdown">
+            <a href="dermatologist.html">Dermatologist</a>
+            <a href="ob-gyn.html">OB-GYN</a>
+            <a href="urologist.html">Urologist</a>
+            <a href="neurologist.html">Neurologist</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-btn" onclick="toggleDropdown(event)">Hospitals ▾</button>
+          <div class="dropdown">
+            <a href="mount-sinai-hospital.html">Mount Sinai</a>
+            <a href="nyu-langone.html">NYU Langone</a>
+            <a href="cedars-sinai.html">Cedars-Sinai</a>
+          </div>
+        </div>
+
+        <a class="nav-btn" href="facility-and-services.html">Facilities</a>
+        <a class="nav-btn" href="vacancies.html">Vacancies</a>
+        <a class="nav-btn" href="contact-and-support.html">Contact</a>
+        <a class="nav-btn" href="success-stories.html">Success</a>
+        <a class="nav-btn" href="centres-and-academic-programs.html">Programs</a>
+
+        <div class="call-btn">
+          <a href="tel:+12122637300">📞 (212) 263-7300</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="nyu-hero">
+    <h1>NYU Langone Health</h1>
+    <p>Ranked #1 in New York and #3 in the Nation for Quality Care.</p>
+  </section>
+
+  <main class="main-grid">
+    <div class="info-card">
+      <h2>Excellence in Motion</h2>
+      <p>NYU Langone Health is one of the nation's premier academic medical centers. Our partnership allows Cambridge Hospital patients direct access to the <strong>Kimmel Pavilion</strong>, one of the most digitally advanced hospitals in the country.</p>
+      
+      <ul class="feature-list">
+        <li><strong>Orthopedic Excellence:</strong> Ranked top 5 in the nation for sports medicine and joint replacement.</li>
+        <li><strong>Robotic Surgery:</strong> Pioneers in minimally invasive da Vinci® robotic procedures.</li>
+        <li><strong>Neurology Hub:</strong> Leading research in Alzheimer's and Epilepsy treatment.</li>
+        <li><strong>Patient-Centric:</strong> Single-patient rooms designed for maximum healing and privacy.</li>
+      </ul>
+    </div>
+
+    <aside class="sidebar">
+      <h4>Hospital Location</h4>
+      <p>📍 550 First Avenue<br>New York, NY 10016</p>
+      <hr style="margin: 20px 0; opacity: 0.1;">
+      <h4>Direct Contact</h4>
+      <p>📞 (212) 263-7300</p>
+      <p>✉ care@nyulangone.org</p>
+      
+      <a href="#" class="btn-violet">Request Referral</a>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Cambridge Hospital USA Partners. | Powered by NYU Langone Network.</p>
+  </footer>
+
+  <script>
+    // Clock update
+    function updateClock() {
+      const timeStr = new Date().toLocaleTimeString('en-US', { 
+        timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' 
+      });
+      document.getElementById('estClock').innerText = "NY TIME: " + timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Menu logic
+    function toggleMenu() {
+        document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        const currentDropdown = event.target.nextElementSibling;
+        document.querySelectorAll('.dropdown').forEach(dd => {
+            if (dd !== currentDropdown) dd.classList.remove('show');
+        });
+        currentDropdown.classList.toggle('show');
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.nav-btn')) {
+            document.querySelectorAll('.dropdown').forEach(dd => dd.classList.remove('show'));
+        }
+    }
+  </script>
+</body>
+</html>

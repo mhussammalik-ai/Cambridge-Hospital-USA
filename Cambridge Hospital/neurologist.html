@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neurology Specialists | Cambridge Hospital USA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #162d6d;
+      --secondary: #f59e0b;
+      --slate: #64748b;
+      --light-bg: #f8fafc;
+      --white: #ffffff;
+      --text-main: #1a1a1a;
+      --border: #e2e8f0;
+      --soft-blue: #eff6ff;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--light-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      flex-wrap: wrap;
+    }
+
+    .topbar div {
+      white-space: nowrap;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    .logo a {
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .logo .cambridge {
+      color: var(--secondary);
+    }
+
+    .logo .hospital {
+      color: var(--primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 8px 12px;
+      transition: 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      color: var(--primary);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      background: var(--white);
+      min-width: 220px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      z-index: 999;
+      padding: 8px 0;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 11px 18px;
+      color: #334155;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .dropdown a:hover {
+      background: #f1f5f9;
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .nav-call-btn {
+      background: var(--primary);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-call-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      padding: 80px 20px 90px;
+      text-align: center;
+      color: white;
+    }
+
+    .page-header h1 {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .page-header p {
+      opacity: 0.95;
+      font-size: clamp(16px, 2vw, 18px);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* CONTENT */
+    .container {
+      max-width: 1100px;
+      margin: -40px auto 80px;
+      padding: 0 20px;
+    }
+
+    .doctor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .bio-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #f1f5f9;
+      transition: 0.3s ease;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .bio-image {
+      position: relative;
+      min-height: 100%;
+    }
+
+    .bio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #16a34a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .bio-content {
+      padding: 36px;
+    }
+
+    .dept-label {
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bio-content h2 {
+      font-size: clamp(24px, 3vw, 30px);
+      color: var(--primary);
+      margin: 6px 0 14px;
+      line-height: 1.2;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: var(--soft-blue);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .bio-description {
+      color: var(--slate);
+      margin-bottom: 20px;
+    }
+
+    .info-strip {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      padding: 15px 20px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      border: 1px solid #eef2f7;
+    }
+
+    .info-item {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      min-width: 160px;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--slate);
+      font-weight: 500;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+      transition: 0.25s ease;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    /* FAQ */
+    .faq-wrap {
+      margin-top: 60px;
+      background: #f1f5f9;
+      padding: 50px 25px;
+      border-radius: 30px;
+    }
+
+    .faq-wrap h3 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 30px;
+      font-size: clamp(24px, 3vw, 30px);
+    }
+
+    .faq-item {
+      background: var(--white);
+      margin-bottom: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 22px;
+      background: none;
+      border: none;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .faq-trigger span {
+      font-size: 22px;
+      min-width: 24px;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 22px;
+      color: var(--slate);
+    }
+
+    .faq-content p {
+      padding-bottom: 22px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 50px 20px;
+      text-align: center;
+      color: var(--slate);
+      border-top: 1px solid #eee;
+      background: white;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .nav-container {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-call-btn {
+        display: none;
+      }
+
+      .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        background: white;
+        padding: 16px 0 4px;
+        border-top: 1px solid var(--border);
+        margin-top: 10px;
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .nav-item {
+        width: 100%;
+      }
+
+      .nav-btn {
+        width: 100%;
+        justify-content: space-between;
+        text-align: left;
+        padding: 12px 4px;
+      }
+
+      .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        max-height: 0;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: none;
+        border: 1px solid var(--border);
+        margin-top: 8px;
+        padding: 0;
+        transition: max-height 0.3s ease;
+      }
+
+      .nav-item.open .dropdown {
+        max-height: 500px;
+        padding: 8px 0;
+      }
+
+      .nav-item:hover .dropdown {
+        transform: none;
+      }
+
+      .bio-card {
+        grid-template-columns: 1fr;
+      }
+
+      .bio-image {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .topbar div {
+        white-space: normal;
+      }
+
+      .page-header {
+        padding: 70px 18px 80px;
+      }
+
+      .container {
+        margin: -30px auto 60px;
+      }
+
+      .bio-content {
+        padding: 26px;
+      }
+
+      .info-strip {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .faq-wrap {
+        padding: 35px 18px;
+      }
+
+      .faq-trigger {
+        font-size: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 14px 16px;
+      }
+
+      .topbar {
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+
+      .logo a {
+        font-size: 20px;
+      }
+
+      .bio-image {
+        height: 260px;
+      }
+
+      .bio-content h2 {
+        font-size: 22px;
+      }
+
+      .tag {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div>📍 123 Main Street, Brooklyn, New York, USA</div>
+    <div id="estClock">NY TIME: Loading...</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" aria-label="Cambridge Hospital Home">
+          <span class="cambridge">Cambridge</span>
+          <span class="hospital">Hospital</span>
+        </a>
+      </div>
+
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation menu">☰</button>
+
+      <nav class="nav-menu" id="navMenu">
+        <div class="nav-item">
+          <button class="nav-btn dropdown-toggle" type="button">
+            Doctors <span>▾</span>
+          </button>
+          <div class="dropdown">
+            <a href="dermatologist.html">Dermatologist</a>
+            <a href="ob-gyn.html">OB-GYN</a>
+            <a href="urologist.html">Urologist</a>
+            <a href="neurologist.html">Neurologist</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button class="nav-btn dropdown-toggle" type="button">
+            Hospitals <span>▾</span>
+          </button>
+          <div class="dropdown">
+            <a href="mount-sinai-hospital.html">Mount Sinai</a>
+            <a href="newyork-presbyterian.html">NYU Langone</a>
+            <a href="cedars-sinai.html">Cedars-Sinai</a>
+          </div>
+        </div>
+
+          <a class="nav-btn" href="facility-and-services.html">Facilities</a>
+        <a class="nav-btn" href="vacancies.html">Vacancies</a>
+        <a class="nav-btn" href="contact-and-support.html">Contact & Support</a>
+        <a class="nav-btn" href="success-stories.html">Success Stories</a>
+        <a class="nav-btn" href="centres-and-academic-programs.html">Centres & Academic Programs</a>
+ <div class="call-btn">
+</div>
+</nav>
+</div>
+</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="page-header">
+    <h1>Neurology Department</h1>
+    <p>
+      Advanced care for complex brain and spinal disorders, utilizing the latest in neuro-imaging
+      and therapeutic intervention.
+    </p>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="doctor-grid">
+
+      <!-- Doctor 1 -->
+      <article class="bio-card">
+        <div class="bio-image">
+          <span class="status-pill">● Accepting Patients</span>
+          <img
+            src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=800"
+            alt="Dr. Elena Rodriguez, Director of Neurology"
+          />
+        </div>
+        <div class="bio-content">
+          <div class="dept-label">Director of Neurology</div>
+          <h2>Dr. Elena Rodriguez, MD</h2>
+
+          <div class="tags">
+            <span class="tag">Stroke Intervention</span>
+            <span class="tag">Epilepsy Specialist</span>
+            <span class="tag">Johns Hopkins Alumna</span>
+          </div>
+
+          <p class="bio-description">
+            Specializing in neuro-critical care and the management of seizure disorders with
+            personalized medical protocols.
+          </p>
+
+          <div class="info-strip">
+            <div class="info-item">
+              <small>Office Phone</small>
+              +1 (212) 555-0900
+            </div>
+            <div class="info-item">
+              <small>Experience</small>
+              20+ Years
+            </div>
+          </div>
+
+          <div class="actions">
+            <a href="#" class="btn btn-primary">Book In-Person</a>
+            <a href="#" class="btn btn-outline">Virtual Consult</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Doctor 2 -->
+      <article class="bio-card">
+        <div class="bio-image">
+          <span class="status-pill">● Accepting Patients</span>
+          <img
+            src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=800"
+            alt="Dr. James Wilson, Senior Neurosurgeon"
+          />
+        </div>
+        <div class="bio-content">
+          <div class="dept-label">Senior Neurosurgeon</div>
+          <h2>Dr. James Wilson, MD, PhD</h2>
+
+          <div class="tags">
+            <span class="tag">Spinal Reconstruction</span>
+            <span class="tag">Neuro-Oncology</span>
+            <span class="tag">Board Certified</span>
+          </div>
+
+          <p class="bio-description">
+            Expert in minimally invasive spinal surgery and the treatment of primary brain tumors.
+          </p>
+
+          <div class="info-strip">
+            <div class="info-item">
+              <small>Office Phone</small>
+              +1 (212) 555-0901
+            </div>
+            <div class="info-item">
+              <small>Experience</small>
+              15+ Years
+            </div>
+          </div>
+
+          <div class="actions">
+            <a href="#" class="btn btn-primary">Book In-Person</a>
+            <a href="#" class="btn btn-outline">Virtual Consult</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-wrap">
+      <h3>Neurology FAQs</h3>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)" type="button">
+          When should I see a neurologist?
+          <span>+</span>
+        </button>
+        <div class="faq-content">
+          <p>
+            You should consult a neurologist if you experience chronic headaches, persistent dizziness,
+            numbness or tingling, seizures, memory issues, or unexplained muscle weakness.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" onclick="toggleFaq(this)" type="button">
+          What tests are commonly performed?
+          <span>+</span>
+        </button>
+        <div class="faq-content">
+          <p>
+            Common diagnostic tools include MRI and CT scans for imaging, EEG for brain activity,
+            EMG for nerve and muscle function, and neurological examinations tailored to symptoms.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Cambridge Hospital USA. New York, NY. | Comprehensive Neurological Services</p>
+  </footer>
+
+  <script>
+    // New York clock
+    function updateClock() {
+      const timeStr = new Date().toLocaleTimeString("en-US", {
+        timeZone: "America/New_York",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      document.getElementById("estClock").innerText = "NY TIME: " + timeStr;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Mobile menu toggle
+    function toggleMenu() {
+      const navMenu = document.getElementById("navMenu");
+      navMenu.classList.toggle("active");
+    }
+
+    // Mobile dropdown support
+    document.querySelectorAll(".dropdown-toggle").forEach((btn) => {
+      btn.addEventListener("click", function (e) {
+        if (window.innerWidth <= 1024) {
+          e.preventDefault();
+          const parent = this.parentElement;
+
+          document.querySelectorAll(".nav-item").forEach((item) => {
+            if (item !== parent) item.classList.remove("open");
+          });
+
+          parent.classList.toggle("open");
+        }
+      });
+    });
+
+    // FAQ accordion with +/-
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector("span");
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== "0px";
+
+      document.querySelectorAll(".faq-content").forEach((c) => {
+        c.style.maxHeight = null;
+      });
+
+      document.querySelectorAll(".faq-trigger span").forEach((s) => {
+        s.textContent = "+";
+      });
+
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+        icon.textContent = "−";
+      }
+    }
+
+    // Close mobile menu if resized to desktop
+    window.addEventListener("resize", () => {
+      const navMenu = document.getElementById("navMenu");
+      if (window.innerWidth > 1024) {
+        navMenu.classList.remove("active");
+        document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("open"));
+      }
+    });
+  </script>
+</body>
+</html>

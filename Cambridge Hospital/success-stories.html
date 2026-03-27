@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories & Careers | Cambridge Hospital US</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #f59e0b;
+            --accent: #3b82f6;
+            --bg-body: #f1f5f9;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height:1.6; }
+
+        /* --- PREMIUM NAVBAR --- */
+        .navbar { 
+            position: sticky; top: 0; z-index: 2000; 
+            background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05); padding: 10px 0;
+        }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 25px; }
+        .logo a { font-size: 22px; font-weight: 800; text-decoration: none; display: flex; align-items: center; letter-spacing: -0.5px; }
+        .logo .cambridge { color: var(--secondary); }
+        .logo .hospital { color: var(--primary); margin-left: 4px; }
+
+        .nav-menu { display: flex; align-items: center; gap: 12px; }
+        .nav-item { position: relative; }
+        .nav-btn { 
+            background: none; border: none; font-size: 13px; font-weight: 700; 
+            color: var(--text-main); text-decoration: none; cursor: pointer;
+            padding: 8px 12px; text-transform: uppercase; border-radius: 6px; transition: 0.2s;
+        }
+        .nav-btn:hover { color: var(--primary); background: rgba(30, 58, 138, 0.05); }
+
+        .dropdown {
+            position: absolute; top: 110%; left: 0; background: white; min-width: 220px;
+            border-radius: 12px; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f1f5f9; opacity: 0; visibility: hidden;
+            transform: translateY(10px); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden; z-index: 2001;
+        }
+        .dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown a { display: block; padding: 12px 20px; text-decoration: none; color: var(--text-main); font-size: 14px; font-weight: 500; }
+        .dropdown a:hover { background: #f8fafc; color: var(--primary); padding-left: 25px; }
+
+        .call-btn a {
+            background: var(--primary); color: white; padding: 10px 18px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 14px; display: flex;
+            align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+        .call-btn a:hover { background: var(--secondary); transform: scale(1.05); }
+        .menu-toggle { display: none; font-size: 28px; background: none; border: none; cursor: pointer; color: var(--primary); }
+
+        /* Hero */
+        .hero { 
+            background: radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.9) 0%, transparent 50%), 
+                        radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.8) 0%, transparent 50%),
+                        #1e3a8a;
+            padding: 100px 25px; text-align: center; color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+        .hero h1 { font-size: clamp(32px, 5vw, 42px); font-weight: 800; margin-bottom: 20px; letter-spacing: -1px; }
+
+        /* Vacancies Cards */
+        .vacancies-container { max-width: 1100px; margin: -50px auto 80px; padding: 0 25px; }
+        .job-card { 
+            background: var(--white); border-radius: 20px; padding: 35px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.04); margin-bottom: 25px;
+            display: grid; grid-template-columns: 1fr auto; align-items: center;
+            border-left: 6px solid var(--secondary); transition: all 0.4s ease;
+        }
+        .job-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(30, 58, 138, 0.1); }
+        .job-card h3 { color: var(--primary); font-size: 22px; margin-bottom: 10px; }
+        .meta { display: flex; gap: 15px; font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; }
+
+        .apply-btn { 
+            background: var(--primary); color: white; padding: 14px 28px; border-radius: 12px; 
+            font-weight: 700; border: none; cursor: pointer; transition: 0.3s;
+        }
+        .apply-btn:hover { background: var(--secondary); }
+
+        /* Application Form */
+        .apply-section { background: var(--white); max-width: 800px; margin: 0 auto 100px; border-radius: 24px; padding: 50px; box-shadow: 0 30px 60px rgba(0,0,0,0.05); }
+        .apply-section h3 { text-align: center; font-size: 28px; color: var(--primary); margin-bottom: 30px; }
+        .form-control { 
+            width: 100%; padding: 16px; border-radius: 12px; border: 2px solid #e2e8f0; 
+            font-size: 15px; outline: none; transition: 0.3s; margin-bottom: 20px;
+        }
+        .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+        .submit-portal { 
+            width: 100%; background: var(--primary); color: white; padding: 18px; border-radius: 12px; 
+            border: none; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+
+        /* Footer */
+        footer { background: #0f172a; color: white; padding: 60px 25px; text-align: center; }
+        footer a { color: var(--secondary); text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 1150px) {
+            .nav-menu { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+            .nav-menu.active { display: flex; }
+            .menu-toggle { display: block; }
+            .nav-item, .nav-btn { width: 100%; text-align: left; }
+            .dropdown { position: static; box-shadow: none; border: none; background: #f8fafc; display: none; opacity: 1; visibility: visible; transform: none; }
+            .dropdown.show { display: block; }
+            .job-card { grid-template-columns: 1fr; gap: 20px; }
+            .apply-section { padding: 30px; margin: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="index.html"><span class="cambridge">Cambridge</span> <span class="hospital">Hospital</span></a>
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <div class="nav-item">
+                <button class="nav-btn" onclick="toggleDropdown(event)">Doctors ▾</button>
+                <div class="dropdown">
+                    <a href="dermatologist.html">Dermatologist</a>
+                    <a href="ob-gyn.html">OB-GYN</a>
+                    <a href="urologist.html">Urologist</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <button class="nav-btn" onclick="toggleDropdown(event)">Hospitals ▾</button>
+                <div class="dropdown">
+                    <a href="mount-sinai-hospital.html">Mount Sinai</a>
+                    <a href="nyu-langone.html">NYU Langone</a>
+                </div>
+            </div>
+
+            <a class="nav-btn" href="facility-and-services.html">Facilities</a>
+        <a class="nav-btn" href="vacancies.html">Vacancies</a>
+        <a class="nav-btn" href="contact-and-support.html">Contact & Support</a>
+        <a class="nav-btn" href="success-stories.html">Success Stories</a>
+        <a class="nav-btn" href="centres-and-academic-programs.html">Centres & Academic Programs</a>
+
+            <div class="call-btn">
+                <a href="tel:+12123814060">📞 +1 (212) 381-4060</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Success Stories & Careers</h1>
+    <p>Discover how we are changing lives and find your place within our world-class healthcare team.</p>
+</section>
+
+<div class="vacancies-container">
+    <div class="job-card">
+        <div>
+            <h3>Senior Cardiologist</h3>
+            <div class="meta">
+                <span>📍 New York Facility</span>
+                <span>⚖ 5+ Years Experience</span>
+            </div>
+            <p style="color: var(--text-muted);">Join a team dedicated to cardiac excellence. We offer competitive benefits and research opportunities.</p>
+        </div>
+        <button class="apply-btn" onclick="scrollToForm('Senior Cardiologist')">Apply Now</button>
+    </div>
+
+    <div class="job-card">
+        <div>
+            <h3>Registered Nurse (ER)</h3>
+            <div class="meta">
+                <span>📍 Brooklyn Facility</span>
+                <span>⚖ 2+ Years Experience</span>
+            </div>
+            <p style="color: var(--text-muted);">Looking for compassionate, high-energy professionals for our trauma center.</p>
+        </div>
+        <button class="apply-btn" onclick="scrollToForm('Registered Nurse (ER)')">Apply Now</button>
+    </div>
+</div>
+
+<section class="apply-section" id="applyFormSection">
+    <h3>Submit Your Application</h3>
+    <form onsubmit="event.preventDefault(); alert('Application Transmitted Successfully.'); this.reset();">
+        <input type="text" class="form-control" placeholder="Full Name" required>
+        <input type="email" class="form-control" placeholder="Email Address" required>
+        <input type="text" id="jobTitle" class="form-control" placeholder="Position Applying For" required>
+        <textarea class="form-control" placeholder="Tell us about your experience..." rows="6" required></textarea>
+        <button type="submit" class="submit-portal">Submit Official Application</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Cambridge Hospital USA. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Global Careers</a></p>
+</footer>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        const currentDropdown = event.target.nextElementSibling;
+        document.querySelectorAll('.dropdown').forEach(dd => {
+            if (dd !== currentDropdown) dd.classList.remove('show');
+        });
+        currentDropdown.classList.toggle('show');
+    }
+
+    function scrollToForm(jobName) {
+        document.getElementById('jobTitle').value = jobName;
+        document.getElementById('applyFormSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.nav-btn')) {
+            document.querySelectorAll('.dropdown').forEach(dd => dd.classList.remove('show'));
+        }
+    }
+</script>
+
+</body>
+</html>

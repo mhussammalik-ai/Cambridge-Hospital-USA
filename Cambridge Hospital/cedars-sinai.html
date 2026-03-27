@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cedars-Sinai | Cambridge Hospital USA Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #f59e0b;
+      --cedars-red: #b91c1c; /* Cedars-Sinai Branding */
+      --slate: #64748b;
+      --light-bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--light-bg); color: #1a1a1a; line-height: 1.6; }
+
+    /* TOPBAR */
+    .topbar { background: var(--primary); color: white; padding: 10px 30px; display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; }
+
+    /* NAVBAR */
+    .navbar { background: var(--white); border-bottom: 1px solid #e2e8f0; padding: 15px 30px; position: sticky; top: 0; z-index: 1000; }
+    .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo a { font-size: 24px; font-weight: 800; text-decoration: none; display: flex; gap: 5px; }
+    .logo .cambridge { color: var(--secondary); }
+    .logo .hospital { color: var(--primary); }
+
+    .nav-menu { display: flex; gap: 10px; align-items: center; }
+    .nav-btn { background: none; border: none; font-weight: 700; color: #334155; cursor: pointer; font-size: 12px; text-decoration: none; padding: 8px 12px; transition: 0.2s; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    /* Dropdowns */
+    .nav-item { position: relative; }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 200px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; max-height: 0; opacity: 0; transition: 0.3s ease; }
+    .nav-item:hover .dropdown { max-height: 500px; opacity: 1; padding: 10px 0; }
+    .dropdown a { display: block; padding: 10px 20px; text-decoration: none; color: #334155; font-size: 13px; }
+    .dropdown a:hover { background: #f1f5f9; color: var(--primary); }
+
+    /* HERO SECTION */
+    .cedars-hero {
+      background: linear-gradient(rgba(185, 28, 28, 0.75), rgba(30, 58, 138, 0.75)), 
+                  url('https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&q=80&w=1600');
+      background-size: cover; background-position: center; color: white; padding: 100px 20px; text-align: center;
+    }
+    .cedars-hero h1 { font-size: 46px; font-weight: 800; margin-bottom: 10px; }
+
+    /* STATS SECTION */
+    .stat-bar { max-width: 1200px; margin: -40px auto 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 0 20px; }
+    .stat-box { background: white; padding: 25px; border-radius: 15px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.05); border-top: 4px solid var(--cedars-red); }
+    .stat-box h3 { font-size: 28px; color: var(--cedars-red); }
+    .stat-box p { font-size: 13px; font-weight: 700; color: var(--slate); }
+
+    /* CONTENT */
+    .content-layout { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; }
+    .main-text h2 { color: var(--primary); font-size: 32px; margin-bottom: 20px; }
+    .main-text p { margin-bottom: 20px; font-size: 17px; color: #444; }
+
+    .highlight-box { background: #fff1f2; border: 1px solid #fecaca; padding: 25px; border-radius: 15px; margin: 30px 0; }
+    .highlight-box h4 { color: var(--cedars-red); margin-bottom: 10px; }
+
+    .sidebar-card { background: white; padding: 35px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); height: fit-content; position: sticky; top: 120px; }
+    .sidebar-card h4 { margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    
+    .btn-red { display: block; width: 100%; padding: 15px; background: var(--cedars-red); color: white; text-align: center; text-decoration: none; border-radius: 10px; font-weight: 800; margin-top: 25px; transition: 0.3s; }
+    .btn-red:hover { background: #991b1b; transform: scale(1.02); }
+
+    @media (max-width: 900px) { .content-layout { grid-template-columns: 1fr; } .stat-bar { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>📍 Partner Network: West Coast USA</div>
+    <div id="estClock">NY TIME: Loading...</div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html"><span class="cambridge">Cambridge</span> <span class="hospital">Hospital</span></a>
+      </div>
+      <nav class="nav-menu">
+        <div class="nav-item">
+          <button class="nav-btn">Doctors &#9662;</button>
+          <div class="dropdown">
+            <a href="dermatologist.html">Dermatologist</a>
+            <a href="ob-gyn.html">OB-GYN</a>
+            <a href="urologist.html">Urologist</a>
+            <a href="neurologist.html">Neurologist</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <button class="nav-btn">Hospitals &#9662;</button>
+          <div class="dropdown">
+            <a href="mount-sinai-hospital.html">Mount Sinai</a>
+            <a href="nyu-langone.html">NYU Langone</a>
+            <a href="cedars-sinai.html">Cedars-Sinai</a>
+          </div>
+        </div>
+        <a class="nav-btn" href="facility-and-services.html">Facilities</a>
+        <a class="nav-btn" href="vacancies.html">Vacancies</a>
+        <a class="nav-btn" href="contact-and-support.html">Contact & Support</a>
+             <a class="nav-btn" href="success-stories.html">Success Stories</a>
+ <a class="nav-btn" href="centres-and-academic-programs.html"> Centres & Academic Programs</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <section class="cedars-hero">
+    <h1>Cedars-Sinai Medical Center</h1>
+    <p>The #1 Hospital in California and a Beacon of Global Medical Innovation.</p>
+  </section>
+
+  <div class="stat-bar">
+    <div class="stat-box"><h3>#2</h3><p>Nationally Ranked</p></div>
+    <div class="stat-box"><h3>880+</h3><p>Licensed Beds</p></div>
+    <div class="stat-box"><h3>2,000+</h3><p>Physicians</p></div>
+    <div class="stat-box"><h3>60+</h3><p>Operating Rooms</p></div>
+  </div>
+
+  <main class="content-layout">
+    <div class="main-text">
+      <h2>A Legacy of Healing</h2>
+      <p>Located in Los Angeles, Cedars-Sinai is a non-profit academic healthcare organization that has evolved to become one of the most prestigious medical institutions in the world. Our collaboration ensures that Cambridge Hospital patients have a seamless bridge to specialist care on the West Coast.</p>
+      
+      <div class="highlight-box">
+        <h4>Smidt Heart Institute</h4>
+        <p>Ranked #1 in California for Cardiology & Heart Surgery, performing more adult heart transplants than any other center in the U.S.</p>
+      </div>
+
+      <p>Whether it’s pioneering research in the <strong>Samuel Oschin Cancer Center</strong> or advanced robotic surgeries, Cedars-Sinai remains dedicated to the highest standards of patient care and safety.</p>
+      
+      <h3>Key Clinical Focus</h3>
+      <ul style="margin-left: 20px; color: #555;">
+        <li style="margin-bottom: 10px;">Transplant Medicine (Heart, Lung, Kidney)</li>
+        <li>Advanced Neurosciences & Stroke Care</li>
+        <li>Integrative Women’s Health Services</li>
+        <li>Orthopedics & Spine Disorders</li>
+      </ul>
+    </div>
+
+    <aside class="sidebar-card">
+      <h4>Location Details</h4>
+      <p>8700 Beverly Blvd<br>Los Angeles, CA 90048</p>
+      <br>
+      <h4>Contact Info</h4>
+      <p>📞 +1 (310) 423-3277</p>
+      <p>✉ contact@cedarssinai.org</p>
+      
+      <a href="#" class="btn-red">Contact Referral Liaison</a>
+      <p style="text-align: center; font-size: 12px; margin-top: 15px; color: var(--slate);">*For International & Transfer Patients</p>
+    </aside>
+  </main>
+
+  <footer style="padding: 50px; text-align: center; background: #1a1a1a; color: white;">
+    <p>&copy; 2026 Cambridge Hospital USA Partners. | Leading the Future of Medicine.</p>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const timeStr = new Date().toLocaleTimeString('en-US', { 
+        timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' 
+      });
+      document.getElementById('estClock').innerText = "NY TIME: " + timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>

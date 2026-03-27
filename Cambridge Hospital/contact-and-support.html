@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Support | Cambridge Hospital US</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #f59e0b;
+            --accent: #3b82f6;
+            --bg-body: #f1f5f9;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); line-height:1.6; }
+
+        /* --- YOUR PREMIUM NAVBAR START --- */
+        .navbar {
+            position: sticky; top: 0; z-index: 2000;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 10px 0;
+        }
+        .nav-container {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 25px;
+        }
+        .logo a { font-size: 22px; font-weight: 800; text-decoration: none; display: flex; align-items: center; letter-spacing: -0.5px; }
+        .logo .cambridge { color: var(--secondary); }
+        .logo .hospital { color: var(--primary); margin-left: 4px; }
+
+        .nav-menu { display: flex; align-items: center; gap: 12px; }
+        .nav-item { position: relative; }
+        .nav-btn {
+            background: none; border: none; font-size: 13px; font-weight: 700;
+            color: var(--text-main); text-decoration: none; cursor: pointer;
+            padding: 8px 12px; text-transform: uppercase; border-radius: 6px; transition: 0.2s;
+        }
+        .nav-btn:hover { color: var(--primary); background: rgba(30, 58, 138, 0.05); }
+
+        .dropdown {
+            position: absolute; top: 110%; left: 0; background: white; min-width: 220px;
+            border-radius: 12px; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #f1f5f9; opacity: 0; visibility: hidden;
+            transform: translateY(10px); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden; z-index: 2001;
+        }
+        .dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown a { display: block; padding: 12px 20px; text-decoration: none; color: var(--text-main); font-size: 14px; font-weight: 500; transition: 0.2s; }
+        .dropdown a:hover { background: #f8fafc; color: var(--primary); padding-left: 25px; }
+
+        .call-btn a {
+            background: var(--primary); color: white; padding: 10px 18px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; font-size: 14px; display: flex;
+            align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+        .call-btn a:hover { background: var(--secondary); transform: scale(1.05); }
+        .menu-toggle { display: none; font-size: 28px; background: none; border: none; cursor: pointer; color: var(--primary); }
+        /* --- YOUR PREMIUM NAVBAR END --- */
+
+        /* Hero Section */
+        .hero { 
+            background: radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.9) 0%, transparent 50%), 
+                        radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.8) 0%, transparent 50%),
+                        #1e3a8a;
+            padding: 80px 25px; text-align: center; color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+        .hero h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; margin-bottom: 15px; }
+        .hero p { font-size: 18px; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+        /* Contact Content */
+        .contact-wrapper { max-width: 1200px; margin: -40px auto 80px; padding: 0 25px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; position: relative; z-index: 10; }
+
+        .contact-info { background: var(--secondary); color: var(--primary); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 30px; }
+        .info-item span { font-size: 24px; }
+        .info-item h4 { font-size: 18px; margin-bottom: 5px; font-weight: 700; }
+
+        .contact-form-card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; }
+        .form-control { 
+            width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #e2e8f0; 
+            font-size: 15px; outline: none; transition: 0.3s; margin-top: 5px;
+        }
+        .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+        
+        .submit-btn { 
+            width: 100%; background: var(--primary); color: white; padding: 16px; border-radius: 12px; 
+            border: none; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .submit-btn:hover { background: var(--secondary); transform: translateY(-2px); }
+
+        .map-container { max-width: 1200px; margin: 0 auto 50px; padding: 0 25px; }
+        .map-container iframe { width: 100%; height: 400px; border-radius: 20px; border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        footer { background: #0f172a; color: white; padding: 60px 25px; text-align: center; }
+        footer a { color: var(--secondary); text-decoration: none; font-weight: 600; }
+
+        /* Responsive Navbar Logic */
+        @media (max-width: 1150px) {
+            .nav-menu { 
+                display: none; flex-direction: column; position: absolute; top: 100%; left: 0; 
+                width: 100%; background: white; padding: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); 
+            }
+            .nav-menu.active { display: flex; }
+            .menu-toggle { display: block; }
+            .nav-item, .nav-btn { width: 100%; text-align: left; }
+            .dropdown { position: static; box-shadow: none; border: none; background: #f8fafc; display: none; opacity: 1; visibility: visible; transform: none; }
+            .dropdown.show { display: block; }
+            .call-btn { width: 100%; margin-top: 10px; }
+            .contact-wrapper { grid-template-columns: 1fr; margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="index.html"><span class="cambridge">Cambridge</span> <span class="hospital">Hospital</span></a>
+        </div>
+
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+        <nav class="nav-menu" id="navMenu">
+            <div class="nav-item">
+                <button class="nav-btn" onclick="toggleDropdown(event)">Doctors &#9662;</button>
+                <div class="dropdown">
+                    <a href="dermatologist.html">Dermatologist</a>
+                    <a href="ob-gyn.html">OB-GYN</a>
+                    <a href="urologist.html">Urologist</a>
+                    <a href="neurologist.html">Neurologist</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <button class="nav-btn" onclick="toggleDropdown(event)">Hospitals &#9662;</button>
+                <div class="dropdown">
+                    <a href="mount-sinai-hospital.html">Mount Sinai</a>
+                    <a href="newyork-presbyterian.html">NewYork-Presbyterian</a>
+                    <a href="nyu-langone.html">NYU Langone</a>
+                    <a href="cedars-sinai.html">Cedars-Sinai</a>
+                </div>
+            </div>
+
+              <a class="nav-btn" href="facility-and-services.html">Facilities</a>
+        <a class="nav-btn" href="vacancies.html">Vacancies</a>
+        <a class="nav-btn" href="contact-and-support.html">Contact & Support</a>
+        <a class="nav-btn" href="success-stories.html">Success Stories</a>
+        <a class="nav-btn" href="centres-and-academic-programs.html">Centres & Academic Programs</a>
+
+
+            <div class="call-btn">
+                <a href="tel:+12123814060">📞 +1 (212) 381-4060</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Contact & Support</h1>
+    <p>We are here to assist you. Reach out for appointments, medical inquiries, or academic support.</p>
+</section>
+
+<div class="contact-wrapper">
+    <aside class="contact-info">
+        <h2 style="margin-bottom: 25px;">Get in Touch</h2>
+        <div class="info-item">
+            <span>📍</span>
+            <div>
+                <h4>Main Location</h4>
+                <p>123 Health Avenue, Brooklyn<br>New York, NY 11201, USA</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span>📞</span>
+            <div>
+                <h4>Phone Numbers</h4>
+                <p>General: +1 (212) 381-4060<br>Emergency: 911 (USA)</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span>📧</span>
+            <div>
+                <h4>Email Support</h4>
+                <p>Help: info@cambridgehospital.com<br>Admissions: edu@cambridgehospital.com</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <span>⏰</span>
+            <div>
+                <h4>Visiting Hours</h4>
+                <p>Mon - Sun: 08:00 AM - 08:00 PM</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="contact-form-card">
+        <h2 style="color: var(--primary); margin-bottom: 20px;">Send a Message</h2>
+        <form onsubmit="event.preventDefault(); alert('Message sent! We will contact you shortly.');">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" class="form-control" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Inquiry Type</label>
+                <select class="form-control" required>
+                    <option value="">Select an option</option>
+                    <option>General Inquiry</option>
+                    <option>Appointment Request</option>
+                    <option>Academic Programs</option>
+                    <option>Feedback/Complaints</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea class="form-control" rows="5" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Secure Message</button>
+        </form>
+    </main>
+</div>
+
+<section class="map-container">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.221990125233!2d-74.003693684595!3d40.71312837933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a47df06b185%3A0xc88184715dccd7ec!2sBrooklyn%20Bridge!5e0!3m2!1sen!2sus!4v1647451234567!5m2!1sen!2sus"></iframe>
+</section>
+
+<footer>
+    <p>© 2026 Cambridge Hospital US. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Support</a></p>
+</footer>
+
+<script>
+    // Navbar Toggles
+    function toggleMenu() {
+        document.getElementById('navMenu').classList.toggle('active');
+    }
+
+    function toggleDropdown(event) {
+        event.stopPropagation();
+        const currentDropdown = event.target.nextElementSibling;
+        document.querySelectorAll('.dropdown').forEach(dd => {
+            if (dd !== currentDropdown) dd.classList.remove('show');
+        });
+        currentDropdown.classList.toggle('show');
+    }
+
+    // Close dropdowns when clicking outside
+    window.onclick = function(event) {
+        if (!event.target.matches('.nav-btn')) {
+            document.querySelectorAll('.dropdown').forEach(dd => {
+                dd.classList.remove('show');
+            });
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge Hospital University Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #f59e0b;
+    --accent: #3b82f6;
+    --bg-body: #f1f5f9;
+    --white: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --glass: rgba(255, 255, 255, 0.9);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', sans-serif; }
+  body { background: var(--bg-body); color: var(--text-main); line-height:1.6; }
+
+  /* --- PREMIUM NAVBAR START --- */
+  .navbar {
+    position: sticky; top: 0; z-index: 2000;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 10px 0;
+  }
+  .nav-container {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; padding: 0 25px;
+  }
+  .logo a { font-size: 22px; font-weight: 800; text-decoration: none; display: flex; align-items: center; letter-spacing: -0.5px; }
+  .logo .cambridge { color: var(--secondary); }
+  .logo .hospital { color: var(--primary); margin-left: 4px; }
+
+  .nav-menu { display: flex; align-items: center; gap: 12px; }
+  .nav-item { position: relative; }
+  .nav-btn {
+    background: none; border: none; font-size: 13px; font-weight: 700;
+    color: var(--text-main); text-decoration: none; cursor: pointer;
+    padding: 8px 12px; text-transform: uppercase; border-radius: 6px; transition: 0.2s;
+  }
+  .nav-btn:hover { color: var(--primary); background: rgba(30, 58, 138, 0.05); }
+
+  .dropdown {
+    position: absolute; top: 110%; left: 0; background: white; min-width: 220px;
+    border-radius: 12px; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f1f5f9; opacity: 0; visibility: hidden;
+    transform: translateY(10px); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden; z-index: 2001;
+  }
+  .dropdown.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .dropdown a { display: block; padding: 12px 20px; text-decoration: none; color: var(--text-main); font-size: 14px; font-weight: 500; transition: 0.2s; }
+  .dropdown a:hover { background: #f8fafc; color: var(--primary); padding-left: 25px; }
+
+  .call-btn a {
+    background: var(--primary); color: white; padding: 10px 18px; border-radius: 50px;
+    text-decoration: none; font-weight: 700; font-size: 14px; display: flex;
+    align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+  }
+  .call-btn a:hover { background: var(--secondary); transform: scale(1.05); }
+  .menu-toggle { display: none; font-size: 28px; background: none; border: none; cursor: pointer; color: var(--primary); }
+  /* --- PREMIUM NAVBAR END --- */
+
+  /* Top Bar */
+  .topbar { background:#1e3a8a; color:white; padding:10px 20px; display:flex; justify-content:space-between; flex-wrap:wrap; font-size:14px; gap:10px; }
+
+  /* Hero Section */
+  .hero { background:var(--bg-body); padding:80px 20px 50px; text-align:center; }
+  .hero h1 { font-size:42px; color:#1e3a8a; margin-bottom:15px; font-weight: 800; }
+  .hero p { font-size:18px; max-width:700px; margin:0 auto; color: var(--text-muted); }
+
+  /* Section Titles */
+  .section-title { text-align:center; margin:60px 0 40px; }
+  .section-title h2 { color:#1e3a8a; font-size:32px; position:relative; display:inline-block; padding-bottom:10px; }
+  .section-title h2::after { content:''; width:60px; height:4px; background:#f59e0b; position:absolute; bottom:0; left:50%; transform:translateX(-50%); }
+
+  /* Cards */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:30px; padding:0 20px; max-width:1200px; margin:0 auto 60px; }
+  .card { background:white; border-radius:12px; padding:25px; box-shadow:0 10px 20px rgba(0,0,0,0.03); transition:0.3s; border-top:5px solid #1e3a8a; }
+  .card:hover { transform:translateY(-5px); box-shadow:0 15px 30px rgba(0,0,0,0.08); }
+  .card h3 { color:#1e3a8a; margin-bottom:12px; font-size:20px; font-weight: 700; }
+  .card p { font-size:14px; margin-bottom:15px; color:#555; }
+  .learn-more { color:#f59e0b; font-weight:bold; text-decoration:none; font-size:14px; }
+
+  /* Forms */
+  .form-section { max-width:700px; margin:0 auto 60px; background:white; padding:40px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.05); }
+  .form-section input, .form-section textarea, .form-section select { width:100%; padding:14px; margin-bottom:15px; border:2px solid #e2e8f0; border-radius:12px; font-size:14px; outline: none; transition: 0.3s; }
+  .form-section input:focus { border-color: var(--accent); }
+  .form-section button { background:#1e3a8a; color:white; border:none; padding:15px 30px; border-radius:12px; font-weight:bold; cursor:pointer; transition:0.3s; width: 100%; }
+  .form-section button:hover { background:#f59e0b; transform: translateY(-2px); }
+
+  /* Footer */
+  footer { background:#0f172a; color:white; padding:60px 20px; text-align:center; }
+  footer a { color:#f59e0b; text-decoration:none; font-weight: 600; }
+
+  /* Responsive */
+  @media(max-width:1150px){
+    .menu-toggle { display:block; }
+    .nav-menu { display:none; flex-direction:column; width:100%; position: absolute; top: 100%; left: 0; background: white; padding: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); }
+    .nav-menu.active { display:flex; }
+    .nav-item { width:100%; }
+    .nav-btn { width:100%; text-align:left; padding:12px 15px; }
+    .dropdown { position:static; width:100%; border:none; box-shadow:none; border-radius:0; background: #f8fafc; display: none; opacity: 1; visibility: visible; transform: none; }
+    .dropdown.show { display: block; }
+    .call-btn { width:100%; margin-top:10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>📍 123 Main Street, Brooklyn, New York, USA</div>
+  <div>☎ +1 (312) 555-0184 | admissions@cambridgehospital.com</div>
+</div>
+
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <a href="index.html"><span class="cambridge">Cambridge</span> <span class="hospital">Hospital</span></a>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-menu" id="navMenu">
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleDropdown(event)">Doctors ▾</button>
+        <div class="dropdown">
+          <a href="Dermatologist.html">Dermatologist</a>
+          <a href="OB-GYN.html">OB-GYN</a>
+          <a href="Urologist.html">Urologist</a>
+          <a href="neurologist.html">Neurologist</a>
+        </div>
+      </div>
+
+      <div class="nav-item">
+        <button class="nav-btn" onclick="toggleDropdown(event)">Hospitals ▾</button>
+        <div class="dropdown">
+          <a href="mount-sinai-hospital.html">Mount Sinai Hospital</a>
+          <a href="nyu-langone.html">NYU Langone</a>
+          <a href="cedars-sinai.html">Cedars-Sinai</a>
+        </div>
+      </div>
+
+      <a class="nav-btn" href="facility-and-services.html">Facilities</a>
+      <a class="nav-btn" href="vacancies.html">Vacancies</a>
+      <a class="nav-btn" href="contact-and-support.html">Contact</a>
+      <a class="nav-btn" href="success-stories.html">Success Stories</a>
+      <a class="nav-btn" href="centres-and-academic-programs.html">centres-and-academic-programs</a>
+
+      <div class="call-btn">
+        <a href="tel:+13125550184">📞 +1 (312) 555-0184</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Cambridge Hospital University</h1>
+  <p>Leading healthcare and academic excellence through research, innovation, and patient-centered care.</p>
+</div>
+
+<div class="section-title"><h2>Hospital Overview</h2></div>
+<section class="grid">
+  <div class="card">
+    <h3>Mission & Vision</h3>
+    <p>Provide world-class healthcare while training future medical leaders in a research-focused environment.</p>
+  </div>
+  <div class="card">
+    <h3>Accreditations & Awards</h3>
+    <p>Joint Commission International, Magnet Recognition for Nursing, Research Excellence Awards.</p>
+  </div>
+  <div class="card">
+    <h3>Leadership</h3>
+    <p>CEO: Dr. John Smith | CMO: Dr. Sarah Johnson | Directors: Department Heads across specialties.</p>
+  </div>
+</section>
+
+<div class="section-title"><h2>Specialty Centres</h2></div>
+<section class="grid">
+  <div class="card"><h3>Heart & Vascular Institute</h3><p>Complex cardiac surgeries, robotic interventions, advanced preventative care.</p><a href="#" class="learn-more">View Services →</a></div>
+  <div class="card"><h3>Neurological Sciences</h3><p>Stroke management, neuro-oncology, chronic neurological condition treatment.</p><a href="#" class="learn-more">View Services →</a></div>
+  <div class="card"><h3>Comprehensive Cancer Centre</h3><p>Chemotherapy, radiation, and surgical oncology tailored to patients.</p><a href="#" class="learn-more">View Services →</a></div>
+  <div class="card"><h3>Orthopedics & Spine</h3><p>Joint replacement, sports medicine, spinal surgeries, rehabilitation programs.</p><a href="#" class="learn-more">View Services →</a></div>
+</section>
+
+<div class="section-title"><h2>Academic Programs</h2></div>
+<section class="grid">
+  <div class="card"><h3>Residency Programs</h3><p>Accredited programs for medical graduates to gain practical experience.</p></div>
+  <div class="card"><h3>Fellowships</h3><p>Specialized training in advanced medical disciplines.</p></div>
+  <div class="card"><h3>Nursing & Allied Health</h3><p>Workshops, certification courses, and practical training.</p></div>
+</section>
+
+<div class="section-title"><h2>Doctors & Staff</h2></div>
+<section class="grid">
+  <div class="card"><h3>Dr. Emily Carter</h3><p>Cardiologist with 15+ years experience, robotic surgery specialist.</p></div>
+  <div class="card"><h3>Dr. Michael Lee</h3><p>Neurosurgeon specializing in stroke and neuro-oncology.</p></div>
+  <div class="card"><h3>Dr. Anita Patel</h3><p>Oncologist with research focus on immunotherapy treatments.</p></div>
+</section>
+
+<div class="section-title"><h2>Application & Contact Form</h2></div>
+<section class="form-section">
+  <input type="text" placeholder="Full Name" required>
+  <input type="email" placeholder="Email Address" required>
+  <input type="text" placeholder="Phone Number" required>
+  <input type="text" placeholder="Address" required>
+  <select>
+    <option value="">Select Inquiry Type</option>
+    <option>Appointment</option>
+    <option>Academic Application</option>
+    <option>Job Application</option>
+    <option>Volunteer Signup</option>
+    <option>Other</option>
+  </select>
+  <textarea rows="5" placeholder="Message or CV Details"></textarea>
+  <button type="submit">Submit</button>
+</section>
+
+<footer>
+  <p>© 2026 Cambridge Hospital University. All rights reserved.</p>
+  <p>123 Main Street, Brooklyn, New York, USA | Phone: +1 (312) 555-0184</p>
+  <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('active');
+  }
+
+  function toggleDropdown(event) {
+    event.stopPropagation();
+    const currentDropdown = event.target.nextElementSibling;
+    document.querySelectorAll('.dropdown').forEach(dd => {
+      if (dd !== currentDropdown) dd.classList.remove('show');
+    });
+    currentDropdown.classList.toggle('show');
+  }
+
+  window.onclick = function(event) {
+    if (!event.target.matches('.nav-btn')) {
+      document.querySelectorAll('.dropdown').forEach(dd => dd.classList.remove('show'));
+    }
+  }
+</script>
+</body>
+</html>

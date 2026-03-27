@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urology Specialists | Cambridge Hospital USA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --secondary: #f59e0b;
+      --slate: #64748b;
+      --light-bg: #f8fafc;
+      --white: #ffffff;
+      --text-main: #0f172a;
+      --border: #e2e8f0;
+      --soft: #f1f5f9;
+      --success: #16a34a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--light-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .topbar div {
+      white-space: nowrap;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+
+    .logo a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .logo .cambridge {
+      color: var(--secondary);
+    }
+
+    .logo .hospital {
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: 0.25s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus {
+      color: var(--primary);
+      background: #f8fafc;
+      outline: none;
+    }
+
+    .dropdown-arrow {
+      font-size: 11px;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 230px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      padding: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .nav-item:hover .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .nav-item.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: normal;
+      transition: 0.2s ease;
+    }
+
+    .dropdown a:hover {
+      background: #f8fafc;
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: var(--primary);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .call-btn a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.18);
+    }
+
+    .call-btn a:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+      padding: 80px 20px 60px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .page-header p {
+      color: var(--slate);
+      font-size: clamp(15px, 2vw, 18px);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1120px;
+      margin: -30px auto 80px;
+      padding: 0 20px;
+    }
+
+    .doctor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .bio-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+      border: 1px solid #eef2f7;
+      transition: 0.3s ease;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+    }
+
+    .bio-image {
+      position: relative;
+      min-height: 100%;
+    }
+
+    .bio-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .status-pill {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--success);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .bio-content {
+      padding: 34px;
+    }
+
+    .dept-label {
+      font-weight: 800;
+      color: var(--secondary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bio-content h2 {
+      font-size: clamp(24px, 3vw, 30px);
+      color: var(--primary);
+      margin: 6px 0 14px;
+      line-height: 1.2;
+    }
+
+    .bio-desc {
+      color: var(--slate);
+      margin-bottom: 22px;
+      font-size: 15px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .info-strip {
+      display: flex;
+      gap: 16px;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      border: 1px solid #eef2f7;
+    }
+
+    .info-item {
+      flex: 1 1 180px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--slate);
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1 1 180px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-align: center;
+      transition: 0.25s ease;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: #fff;
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    /* FAQ */
+    .faq-wrap {
+      margin-top: 60px;
+      background: #f1f5f9;
+      padding: 28px;
+      border-radius: 28px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .faq-wrap h3 {
+      text-align: center;
+      font-size: clamp(24px, 3vw, 30px);
+      color: var(--primary);
+      margin-bottom: 24px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      margin-bottom: 12px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 20px;
+      background: none;
+      border: none;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      font-family: inherit;
+      gap: 12px;
+    }
+
+    .faq-trigger span {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+      color: var(--slate);
+    }
+
+    .faq-content p {
+      padding: 0 0 20px;
+      font-size: 15px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--slate);
+      border-top: 1px solid #eee;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .bio-card {
+        grid-template-columns: 1fr;
+      }
+
+      .bio-image {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-right {
+        gap: 10px;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #fff;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        padding: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .nav-menu.active {
+        display: flex;
+      }
+
+      .nav-item {
+        width: 100%;
+      }
+
+      .nav-btn {
+        width: 100%;
+        justify-content: space-between;
+        padding: 14px 14px;
+        border: 1px solid #edf2f7;
+        border-radius: 12px;
+        background: #fafafa;
+        text-transform: none;
+        font-size: 14px;
+        letter-spacing: normal;
+      }
+
+      .nav-menu > a.nav-btn {
+        display: block;
+      }
+
+      .dropdown {
+        position: static;
+        top: auto;
+        left: auto;
+        min-width: 100%;
+        box-shadow: none;
+        border: none;
+        background: #f8fafc;
+        border-radius: 14px;
+        padding: 0;
+        margin-top: 8px;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+      }
+
+      .nav-item:hover .dropdown {
+        display: none; /* disable hover on mobile */
+      }
+
+      .nav-item.open .dropdown {
+        display: block;
+        padding: 8px;
+      }
+
+      .dropdown a {
+        background: #fff;
+        margin-bottom: 6px;
+        border: 1px solid #eef2f7;
+      }
+
+      .dropdown a:last-child {
+        margin-bottom: 0;
+      }
+
+      .call-btn {
+        display: none;
+      }
+
+      .topbar {
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 60px 16px 45px;
+      }
+
+      .container {
+        padding: 0 14px;
+        margin: -20px auto 60px;
+      }
+
+      .bio-content {
+        padding: 22px;
+      }
+
+      .bio-image {
+        height: 260px;
+      }
+
+      .info-strip {
+        padding: 14px;
+      }
+
+      .faq-wrap {
+        padding: 18px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>📍 123 Main Street, Brooklyn, New York, USA</div>
+    <div id="estClock">NY TIME: Loading...</div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html">
+          <span class="cambridge">Cambridge</span>
+          <span class="hospital">Hospital</span>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <nav class="nav-menu" id="navMenu">
+          <div class="nav-item">
+            <button class="nav-btn dropdown-toggle" type="button">
+              Doctors <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown">
+              <a href="dermatologist.html">Dermatologist</a>
+              <a href="ob-gyn.html">OB-GYN</a>
+              <a href="urologist.html">Urologist</a>
+              <a href="neurologist.html">Neurologist</a>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <button class="nav-btn dropdown-toggle" type="button">
+              Hospitals <span class="dropdown-arrow">▼</span>
+            </button>
+            <div class="dropdown">
+              <a href="mount-sinai-hospital.html">Mount Sinai</a>
+              <a href="newyork-presbyterian.html">NYU Langone</a>
+              <a href="cedars-sinai.html">Cedars-Sinai</a>
+            </div>
+          </div>
+
+          <a class="nav-btn" href="facility-and-services.html">Facilities</a>
+          <a class="nav-btn" href="vacancies.html">Vacancies</a>
+          <a class="nav-btn" href="contact-and-support.html">Contact & Support</a>
+          <a class="nav-btn" href="success-stories.html">Success Stories</a>
+          <a class="nav-btn" href="centres-and-academic-programs.html">Centres & Academic Programs</a>
+        </nav>
+
+        <div class="call-btn">
+          <a href="tel:+12123814060">📞 +1 (212) 381-4060</a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <h1>Urology Department</h1>
+    <p>Specializing in robotic surgery and advanced treatments for kidney, bladder, and prostate health.</p>
+  </section>
+
+  <main class="container">
+    <div class="doctor-grid">
+      <div class="bio-card">
+        <div class="bio-image">
+          <span class="status-pill">● Accepting Patients</span>
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=800" alt="Dr. Michael Chen">
+        </div>
+        <div class="bio-content">
+          <div class="dept-label">Chief of Surgery</div>
+          <h2>Dr. Michael Chen, MD</h2>
+          <div class="tags">
+            <span class="tag">Robotic Surgery</span>
+            <span class="tag">Oncology</span>
+          </div>
+          <p class="bio-desc">
+            Leading expert in minimally invasive robotic techniques for complex prostate and kidney conditions.
+          </p>
+          <div class="info-strip">
+            <div class="info-item">
+              <small>Office Phone</small>
+              +1 (212) 555-0177
+            </div>
+            <div class="info-item">
+              <small>Experience</small>
+              18+ Years
+            </div>
+          </div>
+          <div class="actions">
+            <a href="#" class="btn btn-primary">Book In-Person</a>
+            <a href="#" class="btn btn-outline">Virtual Consult</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio-card">
+        <div class="bio-image">
+          <span class="status-pill">● Accepting Patients</span>
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=800" alt="Dr. Linda White">
+        </div>
+        <div class="bio-content">
+          <div class="dept-label">Senior Specialist</div>
+          <h2>Dr. Linda White, MD</h2>
+          <div class="tags">
+            <span class="tag">Female Urology</span>
+            <span class="tag">Reconstruction</span>
+          </div>
+          <p class="bio-desc">
+            Expert in pelvic floor reconstruction and chronic urinary health with a focus on female urological care.
+          </p>
+          <div class="info-strip">
+            <div class="info-item">
+              <small>Office Phone</small>
+              +1 (212) 555-0178
+            </div>
+            <div class="info-item">
+              <small>Experience</small>
+              12+ Years
+            </div>
+          </div>
+          <div class="actions">
+            <a href="#" class="btn btn-primary">Book In-Person</a>
+            <a href="#" class="btn btn-outline">Virtual Consult</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="faq-wrap">
+      <h3>Common Questions</h3>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" onclick="toggleFaq(this)">
+          When should I see a urologist?
+          <span>+</span>
+        </button>
+        <div class="faq-content">
+          <p>You should seek a consultation for symptoms like blood in urine, frequent nighttime urination, or persistent pelvic pain.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" onclick="toggleFaq(this)">
+          What is the benefit of Robotic Surgery?
+          <span>+</span>
+        </button>
+        <div class="faq-content">
+          <p>Robotic surgery offers smaller incisions, less pain, and significantly faster recovery times compared to traditional surgery.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Cambridge Hospital USA. | All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const timeStr = new Date().toLocaleTimeString('en-US', {
+        timeZone: 'America/New_York',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      document.getElementById('estClock').innerText = "NY TIME: " + timeStr;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+    menuToggle.addEventListener('click', function () {
+      navMenu.classList.toggle('active');
+    });
+
+    dropdownToggles.forEach(toggle => {
+      toggle.addEventListener('click', function (e) {
+        if (window.innerWidth <= 1024) {
+          e.preventDefault();
+          const parent = this.parentElement;
+
+          document.querySelectorAll('.nav-item').forEach(item => {
+            if (item !== parent) item.classList.remove('open');
+          });
+
+          parent.classList.toggle('open');
+        }
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (window.innerWidth <= 1024) {
+        const clickedInsideNav = e.target.closest('.nav-menu') || e.target.closest('.menu-toggle');
+        if (!clickedInsideNav) {
+          navMenu.classList.remove('active');
+          document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('open'));
+        }
+      }
+    });
+
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== "0px";
+
+      document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = null);
+      document.querySelectorAll('.faq-trigger span').forEach(s => s.innerText = '+');
+
+      if (!isOpen) {
+        content.style.maxHeight = content.scrollHeight + "px";
+        btn.querySelector('span').innerText = '−';
+      }
+    }
+  </script>
+</body>
+</html>
